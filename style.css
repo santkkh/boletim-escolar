@@ -1,0 +1,216 @@
+:root {
+    --tinta: #1c3678;
+    --pauta: #c5d6f2;
+    --margem: #e07a7a;
+    --papel: #fffefb;
+    --mesa: #33415c;
+    --verde: #17704a;
+    --laranja: #9a5b00;
+    --vermelho: #b42318;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", system-ui, sans-serif;
+    background: var(--mesa);
+    color: var(--tinta);
+    line-height: 1.5;
+    padding: 28px 14px;
+}
+
+/* a folha da caderneta, com a margem vermelha */
+.caderneta {
+    max-width: 900px;
+    margin: 0 auto;
+    background: var(--papel);
+    border-radius: 4px 14px 14px 4px;
+    padding: 32px 32px 40px 72px;
+    background-image: linear-gradient(to right, transparent 48px, var(--margem) 48px, var(--margem) 50px, transparent 50px);
+}
+
+h1,
+h2 {
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+h1 {
+    font-size: clamp(1.9rem, 6vw, 2.8rem);
+    line-height: 1.15;
+}
+
+header p {
+    max-width: 60ch;
+    margin: 8px 0 24px;
+}
+
+h2 {
+    margin: 32px 0 12px;
+}
+
+form {
+    display: grid;
+    grid-template-columns: 1fr 90px 90px auto;
+    gap: 12px;
+    align-items: end;
+}
+
+input {
+    display: block;
+    width: 100%;
+    margin-top: 4px;
+    padding: 8px 4px;
+    font: inherit;
+    color: var(--tinta);
+    background: transparent;
+    border: 0;
+    border-bottom: 2px solid var(--tinta);
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+form button {
+    padding: 10px 18px;
+    background: var(--tinta);
+    color: var(--papel);
+    border: 0;
+    border-radius: 4px;
+}
+
+form button:hover {
+    background: #2a4a9e;
+}
+
+:focus-visible {
+    outline: 3px solid #e0a100;
+    outline-offset: 2px;
+}
+
+.erro {
+    color: var(--vermelho);
+    min-height: 1.5em;
+    margin: 8px 0;
+}
+
+.tabela {
+    position: relative;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+    text-align: left;
+    padding: 10px 8px;
+    border-bottom: 1px solid var(--pauta);
+}
+
+th {
+    border-bottom: 2px solid var(--tinta);
+}
+
+/* carimbo da situação */
+.carimbo {
+    display: inline-block;
+    padding: 1px 10px;
+    border: 3px double currentColor;
+    border-radius: 6px;
+    font-family: Georgia, serif;
+    font-weight: bold;
+    transform: rotate(-4deg);
+    white-space: nowrap;
+}
+
+.carimbo.novo {
+    animation: carimbar 0.25s ease-out;
+}
+
+@keyframes carimbar {
+    from { transform: rotate(-4deg) scale(1.8); opacity: 0; }
+    to { transform: rotate(-4deg) scale(1); opacity: 1; }
+}
+
+.aprovado { color: var(--verde); }
+.exame { color: var(--laranja); }
+.reprovado { color: var(--vermelho); }
+
+.remover {
+    background: none;
+    border: 0;
+    color: var(--vermelho);
+    text-decoration: underline;
+}
+
+.vazio {
+    margin-top: 12px;
+    font-style: italic;
+}
+
+dl {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+}
+
+dl div {
+    padding: 10px 8px;
+    border-bottom: 1px solid var(--pauta);
+}
+
+dd {
+    font-family: Georgia, serif;
+    font-size: 1.35rem;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.escondido {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+@media (max-width: 640px) {
+    .caderneta {
+        padding: 24px 16px 32px 34px;
+        background-image: linear-gradient(to right, transparent 18px, var(--margem) 18px, var(--margem) 20px, transparent 20px);
+    }
+
+    form {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .campo-nome,
+    form button {
+        grid-column: 1 / -1;
+    }
+
+    dl {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    th,
+    td {
+        padding: 8px 5px;
+        font-size: 0.9rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .carimbo.novo {
+        animation: none;
+    }
+}
